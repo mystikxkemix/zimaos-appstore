@@ -12,7 +12,7 @@ name: ovh-dyndns
 services:
   app:
     container_name: ovh-dyndns
-    image: ghcr.io/mystikxkemix/ovh-dyndns:2.1
+    image: ghcr.io/mystikxkemix/ovh-dyndns:2.3
     restart: unless-stopped
     network_mode: bridge
     ports:
@@ -35,7 +35,7 @@ x-casaos:
   description:
     en_US: Checks the public IPv4 of your network every few minutes and updates your OVH DynHost records when it changes. One default DynHost login or one per host, a status page, an activity log, and a JSON API described by an OpenAPI spec (/openapi.json).
   icon: icon.svg
-  version: "2.1.0"
+  version: "2.3.0"
   update_at: "2026-12-02"
   repo: https://github.com/mystikxkemix/ovh-dyndns
   category: Network
