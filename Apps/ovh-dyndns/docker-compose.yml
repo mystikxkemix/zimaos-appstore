@@ -3,7 +3,8 @@
 # stops with "cannot write in /data":
 #   sudo mkdir -p /DATA/AppData/ovh-dyndns/data
 #   sudo chown -R 65532 /DATA/AppData/ovh-dyndns/data
-# Then open the page: set the DynHost login in Settings and add the hostnames.
+# Then open the page and add the hostnames with the DynHost login of their domain:
+# one login per domain, used by the domain and all its subdomains.
 # The DynHost passwords are stored in /DATA/AppData/ovh-dyndns/data/config.json.
 # API_TOKEN (optional) protects /api/* with "Authorization: Bearer <token>".
 # Keep it on the LAN, or set API_TOKEN and use HTTPS. API spec: /openapi.json.
@@ -33,7 +34,7 @@ x-casaos:
   tagline:
     en_US: Keep OVH DynHost records on your home IP
   description:
-    en_US: Checks the public IPv4 of your network every few minutes and updates your OVH DynHost records when it changes. One default DynHost login or one per host, a status page, an activity log, and a JSON API described by an OpenAPI spec (/openapi.json).
+    en_US: Checks the public IPv4 of your network every few minutes and updates your OVH DynHost records when it changes. One DynHost login per domain for all its subdomains (or one per host), a status page, an activity log, and a JSON API described by an OpenAPI spec (/openapi.json).
   icon: icon.svg
   version: "2.1.0"
   update_at: "2026-12-02"
