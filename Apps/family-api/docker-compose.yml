@@ -14,7 +14,7 @@ name: family-api
 services:
   app:
     container_name: family-api
-    image: ghcr.io/mystikxkemix/family-api:2.23
+    image: ghcr.io/mystikxkemix/family-api:2.25
     restart: unless-stopped
     network_mode: bridge
     ports:
@@ -47,16 +47,18 @@ x-casaos:
   description:
     en_US: Website and backend of the Family iPhone app. Grocery and to-do lists, a movie and TV watchlist (with optional Radarr, Sonarr and Prowlarr), places to try and events, shared in a household, with push notifications. Admin page for users and settings. Needs a MongoDB.
   icon: icon.svg
-  version: "2.23.0"
-  update_at: "2026-12-02"
+  version: "2.25.0"
+  update_at: "2026-12-05"
   release_notes:
     en_US: |-
-      Changes since 2.22:
-      - New: Lock accounts and ban IPs after failed logins (api)
-      - New: Admin > Security section and lock wait time (web)
-      - New: Say how long to wait after too many failed logins (ios)
-      - Fix: "Try again in N min." (no wrong plural for 1 minute) (web,ios)
-      https://github.com/mystikxkemix/family-app/compare/0095b29...890fc40
+      Changes since 2.23:
+      - New: Library sync with Radarr, Sonarr and Jellyfin (download state, import, ready push) (api)
+      - New: Library state, download progress and search again (ios)
+      - New: Library state, download progress and Library sync admin (web)
+      - New: Monthly household budget with salary split (api)
+      - New: Budget tab (ios)
+      - New: Budget page and admin flag (web)
+      https://github.com/mystikxkemix/family-app/compare/890fc40...98be6e7
   repo: https://github.com/mystikxkemix/family-app
   category: Utilities
   port_map: "8100"
