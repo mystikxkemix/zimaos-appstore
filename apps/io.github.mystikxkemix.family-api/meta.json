@@ -1,0 +1,24 @@
+{
+  "architectures": [
+    "amd64"
+  ],
+  "author": "mystikxkemix",
+  "developer": "mystikxkemix",
+  "tagline": "Shared lists, watchlist, places and events",
+  "description": "Website and backend of the Family iPhone app. Grocery and to-do lists, a movie and TV watchlist (with optional Radarr, Sonarr and Prowlarr), places to try and events, shared in a household, with push notifications. Admin page for users and settings. Needs a MongoDB.",
+  "update_at": "2026-12-05",
+  "repo": "https://github.com/mystikxkemix/family-app",
+  "category": "Utilities",
+  "title": "Family API",
+  "release_note": "Changes since 2.23:\n- New: Library sync with Radarr, Sonarr and Jellyfin (download state, import, ready push) (api)\n- New: Library state, download progress and search again (ios)\n- New: Library state, download progress and Library sync admin (web)\n- New: Monthly household budget with salary split (api)\n- New: Budget tab (ios)\n- New: Budget page and admin flag (web)\nhttps://github.com/mystikxkemix/family-app/compare/890fc40...98be6e7",
+  "base_url": "https://mystikxkemix.github.io/zimaos-appstore",
+  "id": "io.github.mystikxkemix.family-api",
+  "version": "2.25.0",
+  "categories": [
+    "utilities"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 5874796
+  }
+}
