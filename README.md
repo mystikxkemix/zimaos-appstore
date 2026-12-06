@@ -9,6 +9,7 @@ A personal app store for ZimaOS / CasaOS with my own apps:
 | [Bank tracking](https://github.com/mystikxkemix/bank-tracking) | `ghcr.io/mystikxkemix/bank-tracking` | 8095 |
 | [Family API](https://github.com/mystikxkemix/family-app) | `ghcr.io/mystikxkemix/family-api` | 8100 |
 | [OVH DynDNS](https://github.com/mystikxkemix/ovh-dyndns) | `ghcr.io/mystikxkemix/ovh-dyndns` | 8105 |
+| [Armorial](https://github.com/mystikxkemix/armorial) | `ghcr.io/mystikxkemix/armorial` | 8110 |
 
 ## Add it to ZimaOS
 
