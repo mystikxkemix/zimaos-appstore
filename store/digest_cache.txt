@@ -1,0 +1,6 @@
+ghcr.io/mystikxkemix/armorial:1.14 sha256:cab8f4f734abfffe9e74871743b5b9ef0a83faa28aacec602055e51413c605fb
+ghcr.io/mystikxkemix/bank-tracking:2.6 sha256:d37767c59653d00976c038b6274bc518d5d6fb30609cfd46d5bc314d1820d204
+ghcr.io/mystikxkemix/family-api:2.25 sha256:d76b087c417bc5c947d0e69f789dfd4f25d5f5036c9c1be55b27fc5916419039
+ghcr.io/mystikxkemix/ovh-dyndns:2.3 sha256:af6c12e0ac2f052d27b5c71193fdae974496fd8a8f6bcd7d068249f4a2b887d8
+ghcr.io/mystikxkemix/self-hoster:2.15 sha256:887185094fdfc828f87d570b9d1d44cd73aed955f6b46e6dab0166897c7f6421
+ghcr.io/mystikxkemix/youtubaar:2.21 sha256:126ca616a3ecc6346fe4513a858fe6a13fb723ebb5fd6c1432ffd31daf173213

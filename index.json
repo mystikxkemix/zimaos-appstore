@@ -1,0 +1,128 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-06T16:47:20Z",
+  "app_count": 6,
+  "base_url": "https://mystikxkemix.github.io/zimaos-appstore",
+  "apps": [
+    {
+      "id": "io.github.mystikxkemix.armorial",
+      "title": "Armorial",
+      "tagline": "Surnames, coats of arms and family trees",
+      "category": "Utilities",
+      "categories": [
+        "utilities"
+      ],
+      "author": "mystikxkemix",
+      "developer": "mystikxkemix",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/io.github.mystikxkemix.armorial/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/io.github.mystikxkemix.armorial/docker-compose.yml",
+      "meta_url": "/apps/io.github.mystikxkemix.armorial/meta.json",
+      "content_hash": "90d9e37a",
+      "version": "1.14.0"
+    },
+    {
+      "id": "io.github.mystikxkemix.bank-tracking",
+      "title": "Bank tracking",
+      "tagline": "Spending, budgets and household split",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "mystikxkemix",
+      "developer": "mystikxkemix",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/io.github.mystikxkemix.bank-tracking/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/io.github.mystikxkemix.bank-tracking/docker-compose.yml",
+      "meta_url": "/apps/io.github.mystikxkemix.bank-tracking/meta.json",
+      "content_hash": "57fbd863",
+      "version": "2.6.0"
+    },
+    {
+      "id": "io.github.mystikxkemix.family-api",
+      "title": "Family API",
+      "tagline": "Shared lists, watchlist, places and events",
+      "category": "Utilities",
+      "categories": [
+        "utilities"
+      ],
+      "author": "mystikxkemix",
+      "developer": "mystikxkemix",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/io.github.mystikxkemix.family-api/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/io.github.mystikxkemix.family-api/docker-compose.yml",
+      "meta_url": "/apps/io.github.mystikxkemix.family-api/meta.json",
+      "content_hash": "16d142be",
+      "version": "2.25.0"
+    },
+    {
+      "id": "io.github.mystikxkemix.ovh-dyndns",
+      "title": "OVH DynDNS",
+      "tagline": "Keep OVH DynHost records on your home IP",
+      "category": "Network",
+      "categories": [
+        "network"
+      ],
+      "author": "mystikxkemix",
+      "developer": "mystikxkemix",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/io.github.mystikxkemix.ovh-dyndns/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/io.github.mystikxkemix.ovh-dyndns/docker-compose.yml",
+      "meta_url": "/apps/io.github.mystikxkemix.ovh-dyndns/meta.json",
+      "content_hash": "4172be23",
+      "version": "2.3.0"
+    },
+    {
+      "id": "io.github.mystikxkemix.self-hoster",
+      "title": "SelfHoster",
+      "tagline": "Host your own projects from git",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "mystikxkemix",
+      "developer": "mystikxkemix",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/io.github.mystikxkemix.self-hoster/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/io.github.mystikxkemix.self-hoster/docker-compose.yml",
+      "meta_url": "/apps/io.github.mystikxkemix.self-hoster/meta.json",
+      "content_hash": "13da64e3",
+      "version": "2.15.0"
+    },
+    {
+      "id": "io.github.mystikxkemix.youtubaar",
+      "title": "Youtubaar",
+      "tagline": "Sonarr for YouTube channels and playlists",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "mystikxkemix",
+      "developer": "mystikxkemix",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/io.github.mystikxkemix.youtubaar/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/io.github.mystikxkemix.youtubaar/docker-compose.yml",
+      "meta_url": "/apps/io.github.mystikxkemix.youtubaar/meta.json",
+      "content_hash": "dfffaa7e",
+      "version": "2.21.0"
+    }
+  ]
+}

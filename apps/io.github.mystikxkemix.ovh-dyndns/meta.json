@@ -1,0 +1,24 @@
+{
+  "architectures": [
+    "amd64"
+  ],
+  "author": "mystikxkemix",
+  "developer": "mystikxkemix",
+  "tagline": "Keep OVH DynHost records on your home IP",
+  "description": "Checks the public IPv4 of your network every few minutes and updates your OVH DynHost records when it changes. One default DynHost login or one per host, a status page, an activity log, and a JSON API described by an OpenAPI spec (/openapi.json).",
+  "update_at": "2026-12-02",
+  "repo": "https://github.com/mystikxkemix/ovh-dyndns",
+  "category": "Network",
+  "title": "OVH DynDNS",
+  "release_note": "Changes since 2.1:\n- New: One DynHost login per domain, used by all its subdomains\nhttps://github.com/mystikxkemix/ovh-dyndns/compare/7418cc1...d1c4e43",
+  "base_url": "https://mystikxkemix.github.io/zimaos-appstore",
+  "id": "io.github.mystikxkemix.ovh-dyndns",
+  "version": "2.3.0",
+  "categories": [
+    "network"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 4056223
+  }
+}
