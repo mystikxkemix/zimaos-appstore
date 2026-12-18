@@ -14,7 +14,7 @@ name: family-api
 services:
   app:
     container_name: family-api
-    image: ghcr.io/mystikxkemix/family-api:2.28
+    image: ghcr.io/mystikxkemix/family-api:2.38
     restart: unless-stopped
     network_mode: bridge
     ports:
@@ -47,13 +47,25 @@ x-casaos:
   description:
     en_US: Website and backend of the Family iPhone app. Grocery and to-do lists, a movie and TV watchlist (with optional Radarr, Sonarr and Prowlarr), places to try and events, shared in a household, with push notifications. Admin page for users and settings. Needs a MongoDB.
   icon: icon.svg
-  version: "2.28.0"
-  update_at: "2026-12-17"
+  version: "2.38.0"
+  update_at: "2026-12-18"
   release_notes:
     en_US: |-
-      Changes since 2.26:
-      - Maintenance only, no visible change.
-      https://github.com/mystikxkemix/family-app/compare/48d873a...494d9aa
+      Changes since 2.28:
+      - New: Keep gift ideas that the person they are for never sees
+      - New: Plan the week's meals and send recipe ingredients to a list (API)
+      - New: Plan meals and keep recipes on the website
+      - New: Plan meals and keep recipes on the iPhone, in the More tab
+      - New: Plan family projects as tasks with people and a status
+      - New: See and update project tasks on the iPhone
+      - New: Jellyfin history, "Seen by" and suggestions (api)
+      - New: History page, "For you" and "Seen by" from Jellyfin (web)
+      - New: History tab, "For you" and "Seen by" from Jellyfin (ios)
+      - Fix: Keep one navigation bar for every screen under More
+      - New: Make the website look like the iPhone app on phones
+      - New: Push "assigned you a task" to new assignees
+      - New: Add a web app manifest for Add to Home Screen
+      https://github.com/mystikxkemix/family-app/compare/494d9aa...c33ef19
   repo: https://github.com/mystikxkemix/family-app
   category: Utilities
   port_map: "8100"
