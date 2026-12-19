@@ -1,0 +1,22 @@
+{
+  "architectures": [
+    "amd64"
+  ],
+  "author": "mystikxkemix",
+  "developer": "mystikxkemix",
+  "tagline": "Surnames, coats of arms and family trees",
+  "description": "Origin and spread in France of a surname, and the families bearing a coat of arms (INSEE and Wikidata data). Family trees built by hand or imported from GEDCOM, shared by a private link, with lookups in the public French death records and suggested parent-child links to accept or refuse. Website in French. Needs a MongoDB.",
+  "repo": "https://github.com/mystikxkemix/armorial",
+  "category": "Utilities",
+  "title": "Armorial",
+  "base_url": "https://mystikxkemix.github.io/zimaos-appstore",
+  "id": "io.github.mystikxkemix.armorial",
+  "version": "1.14.0",
+  "categories": [
+    "utilities"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 14320964
+  }
+}
