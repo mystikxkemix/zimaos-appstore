@@ -14,7 +14,7 @@ name: family-api
 services:
   app:
     container_name: family-api
-    image: ghcr.io/mystikxkemix/family-api:2.39
+    image: ghcr.io/mystikxkemix/family-api:2.40
     restart: unless-stopped
     network_mode: bridge
     ports:
@@ -47,14 +47,13 @@ x-casaos:
   description:
     en_US: Website and backend of the Family iPhone app. Grocery and to-do lists, a movie and TV watchlist (with optional Radarr, Sonarr and Prowlarr), places to try and events, shared in a household, with push notifications. Admin page for users and settings. Needs a MongoDB.
   icon: icon.svg
-  version: "2.39.0"
+  version: "2.40.0"
   update_at: "2026-12-19"
   release_notes:
     en_US: |-
-      Changes since 2.38:
-      - New: Sort lists and items by hand, move an item to another list
-      - Fix: Drag items only in edit mode, so a long press opens the item menu
-      https://github.com/mystikxkemix/family-app/compare/c33ef19...2671f6d
+      Changes since 2.39:
+      - Maintenance only, no visible change.
+      https://github.com/mystikxkemix/family-app/compare/2671f6d...d68d87a
   repo: https://github.com/mystikxkemix/family-app
   category: Utilities
   port_map: "8100"
