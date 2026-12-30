@@ -15,12 +15,10 @@ Monitoring tools made by others. Their images are not bumped by the workflow: ch
 image tag and `x-casaos.version` by hand. Read the notes at the top of each compose file
 before the install, and keep these pages on the LAN or behind a VPN.
 
-| App | Image | Port |
+| App | What is inside | Ports |
 |---|---|---|
-| [Beszel](https://github.com/henrygd/beszel) (server health) | `henrygd/beszel` | 8115 |
-| [Dozzle](https://github.com/amir20/dozzle) (container logs) | `amir20/dozzle` | 8120 |
-| [GoAccess](https://github.com/xavier-hernandez/goaccess-for-nginxproxymanager) (visitors) | `xavierh/goaccess-for-nginxproxymanager` | 8125 |
-| [CrowdSec](https://github.com/crowdsecurity/crowdsec) (attacks, detect only) | `crowdsecurity/crowdsec` | none |
+| Monitoring | [Uptime Kuma](https://github.com/louislam/uptime-kuma) (site checks), [Beszel](https://github.com/henrygd/beszel) (server health), [Dozzle](https://github.com/amir20/dozzle) (container logs) | 8130, 8115, 8120 |
+| Proxy security | [GoAccess](https://github.com/xavier-hernandez/goaccess-for-nginxproxymanager) (visitors), [CrowdSec](https://github.com/crowdsecurity/crowdsec) (attacks, detect only) | 8125 |
 
 ## Add it to ZimaOS
 

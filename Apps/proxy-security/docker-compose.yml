@@ -1,0 +1,73 @@
+# Proxy security: GoAccess (who visits the public sites) and CrowdSec (finds attacks) in
+# one app. Both read the logs of the proxy.
+# Change BASIC_AUTH_PASSWORD before the first start.
+# The icon opens GoAccess (port 8125). Keep it on the LAN or behind a VPN: never open it
+# to the internet.
+# CrowdSec only detects: it blocks nobody. It has no web page. List the attacks with:
+#   docker exec proxy-security-crowdsec cscli alerts list
+# Blocking needs a "bouncer", which is not in this app.
+# Reads the logs of Nginx Proxy Manager from the official ZimaOS store. If yours are in
+# another folder, change /DATA/AppData/nginxproxymanager/data/logs in both services.
+# Third-party images: scripts/bump_images.py does not update them. To update, change the
+# image tags and x-casaos.version by hand.
+name: proxy-security
+services:
+  goaccess:
+    container_name: proxy-security-goaccess
+    image: xavierh/goaccess-for-nginxproxymanager:v1.1.41
+    restart: unless-stopped
+    ports:
+      - "8125:7880"
+    environment:
+      TZ: Europe/Paris
+      LOG_TYPE: NPM
+      BASIC_AUTH: "True"
+      BASIC_AUTH_USERNAME: admin
+      BASIC_AUTH_PASSWORD: change-me
+    volumes:
+      - /DATA/AppData/nginxproxymanager/data/logs:/opt/log:ro
+  crowdsec:
+    container_name: proxy-security-crowdsec
+    image: crowdsecurity/crowdsec:v1.8.3
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Paris
+      # Shares nothing with the CrowdSec cloud. Remove it to get their block list later.
+      DISABLE_ONLINE_API: "true"
+      COLLECTIONS: crowdsecurity/nginx-proxy-manager crowdsecurity/http-cve
+    # Writes the list of log files to read, then starts CrowdSec as usual.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p /etc/crowdsec/acquis.d
+        printf 'filenames:\n  - /npm-logs/*_access.log\n  - /npm-logs/*_error.log\nlabels:\n  type: nginx-proxy-manager\n' > /etc/crowdsec/acquis.d/npm.yaml
+        exec /bin/bash /docker_start.sh
+    volumes:
+      - /DATA/AppData/$AppID/crowdsec-config:/etc/crowdsec
+      - /DATA/AppData/$AppID/crowdsec-data:/var/lib/crowdsec/data
+      - /DATA/AppData/nginxproxymanager/data/logs:/npm-logs:ro
+x-casaos:
+  id: io.github.mystikxkemix.proxy-security
+  architectures:
+    - amd64
+  main: goaccess
+  author: mystikxkemix
+  developer: xavier-hernandez, crowdsecurity
+  title:
+    en_US: Proxy security
+  tagline:
+    en_US: Visitors and attacks on your public sites
+  description:
+    en_US: GoAccess (port 8125) shows the visitors from the Nginx Proxy Manager logs. CrowdSec finds attacks in the same logs, blocks nobody and has no web page. Change the default password first (see the notes in the compose file).
+  icon: icon.svg
+  version: "1.0.0"
+  update_at: "2026-12-30"
+  release_notes:
+    en_US: |-
+      First version in this store.
+  repo: https://github.com/mystikxkemix/zimaos-appstore
+  category: Network
+  port_map: "8125"
+  scheme: http
+  index: /
