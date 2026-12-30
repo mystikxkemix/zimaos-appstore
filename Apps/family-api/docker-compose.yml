@@ -14,7 +14,7 @@ name: family-api
 services:
   app:
     container_name: family-api
-    image: ghcr.io/mystikxkemix/family-api:2.45
+    image: ghcr.io/mystikxkemix/family-api:2.46
     restart: unless-stopped
     network_mode: bridge
     ports:
@@ -47,13 +47,13 @@ x-casaos:
   description:
     en_US: Website and backend of the Family iPhone app. Grocery and to-do lists, a movie and TV watchlist (with optional Radarr, Sonarr and Prowlarr), places to try and events, shared in a household, with push notifications. Admin page for users and settings. Needs a MongoDB.
   icon: icon.svg
-  version: "2.45.0"
+  version: "2.46.0"
   update_at: "2026-12-30"
   release_notes:
     en_US: |-
-      Changes since 2.43:
-      - New: Show which torrent was downloaded for each title (watchlist)
-      https://github.com/mystikxkemix/family-app/compare/1521614...879e89a
+      Changes since 2.45:
+      - New: Correct a movie or show that Jellyfin got wrong (watchlist)
+      https://github.com/mystikxkemix/family-app/compare/879e89a...289465c
   repo: https://github.com/mystikxkemix/family-app
   category: Utilities
   port_map: "8100"
