@@ -1,0 +1,81 @@
+# Beszel: health of the server (CPU, memory, disk, containers) with alerts.
+# Keep it on the LAN or behind a VPN: never open it to the internet.
+# 1. Open the page (port 8115) and create the account.
+# 2. "Add system", Docker tab, Host = /beszel_socket/beszel.sock. Copy the key and the
+#    token into KEY and TOKEN in the app settings, then save. Until then, beszel-agent
+#    restarts in a loop.
+# 3. Optional: HEARTBEAT_URL = ping URL of a Healthchecks.io check. It warns you when
+#    this server or its internet connection is down.
+# The agent reads Docker through a filter (docker-filter): it can list containers and
+# read their stats and logs, but not stop or change them.
+# Third-party image: scripts/bump_images.py does not update it. To update, change the
+# image tag and x-casaos.version by hand.
+name: beszel
+services:
+  hub:
+    container_name: beszel
+    image: henrygd/beszel:0.22.0
+    restart: unless-stopped
+    ports:
+      - "8115:8090"
+    environment:
+      # Ping URL of your Healthchecks.io check. Empty = off.
+      HEARTBEAT_URL: ""
+      HEARTBEAT_INTERVAL: "60"
+    volumes:
+      - /DATA/AppData/$AppID/hub:/beszel_data
+      - /DATA/AppData/$AppID/socket:/beszel_socket
+  agent:
+    container_name: beszel-agent
+    image: henrygd/beszel-agent:0.22.0
+    restart: unless-stopped
+    # Host network: needed to read the real network traffic of the NAS.
+    network_mode: host
+    environment:
+      LISTEN: /beszel_socket/beszel.sock
+      HUB_URL: http://localhost:8115
+      DOCKER_HOST: tcp://127.0.0.1:2375
+      KEY: "paste-key-here"
+      TOKEN: "paste-token-here"
+    volumes:
+      - /DATA/AppData/$AppID/agent:/var/lib/beszel-agent
+      - /DATA/AppData/$AppID/socket:/beszel_socket
+      - /DATA:/extra-filesystems/data:ro
+    depends_on:
+      - docker-filter
+  # Lets the agent read the container list and stats, nothing else.
+  docker-filter:
+    container_name: beszel-docker-filter
+    image: tecnativa/docker-socket-proxy:v0.4.2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2375:2375"
+    environment:
+      CONTAINERS: "1"
+      INFO: "1"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+x-casaos:
+  id: io.github.mystikxkemix.beszel
+  architectures:
+    - amd64
+  main: hub
+  author: mystikxkemix
+  developer: henrygd
+  title:
+    en_US: Beszel
+  tagline:
+    en_US: Server health and alerts
+  description:
+    en_US: History and alerts for CPU, memory, disk, network and each container. Needs a key and a token at the first start (see the notes in the compose file).
+  icon: icon.svg
+  version: "0.22.0"
+  update_at: "2026-12-30"
+  release_notes:
+    en_US: |-
+      First version in this store.
+  repo: https://github.com/henrygd/beszel
+  category: Utilities
+  port_map: "8115"
+  scheme: http
+  index: /

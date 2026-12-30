@@ -11,6 +11,17 @@ A personal app store for ZimaOS / CasaOS with my own apps:
 | [OVH DynDNS](https://github.com/mystikxkemix/ovh-dyndns) | `ghcr.io/mystikxkemix/ovh-dyndns` | 8105 |
 | [Armorial](https://github.com/mystikxkemix/armorial) | `ghcr.io/mystikxkemix/armorial` | 8110 |
 
+Monitoring tools made by others. Their images are not bumped by the workflow: change the
+image tag and `x-casaos.version` by hand. Read the notes at the top of each compose file
+before the install, and keep these pages on the LAN or behind a VPN.
+
+| App | Image | Port |
+|---|---|---|
+| [Beszel](https://github.com/henrygd/beszel) (server health) | `henrygd/beszel` | 8115 |
+| [Dozzle](https://github.com/amir20/dozzle) (container logs) | `amir20/dozzle` | 8120 |
+| [GoAccess](https://github.com/xavier-hernandez/goaccess-for-nginxproxymanager) (visitors) | `xavierh/goaccess-for-nginxproxymanager` | 8125 |
+| [CrowdSec](https://github.com/crowdsecurity/crowdsec) (attacks, detect only) | `crowdsecurity/crowdsec` | none |
+
 ## Add it to ZimaOS
 
 App Store → **+** (add source) → paste:

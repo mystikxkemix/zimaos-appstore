@@ -1,0 +1,55 @@
+# CrowdSec, detect only: reads the proxy logs and lists attacks. It blocks nobody.
+# It has no web page. List the attacks with:
+#   docker exec crowdsec cscli alerts list
+# Blocking needs a "bouncer", which is not in this app.
+# Reads the logs of Nginx Proxy Manager from the official ZimaOS store. If yours are in
+# another folder, change the volume /DATA/AppData/nginxproxymanager/data/logs.
+# Third-party image: scripts/bump_images.py does not update it. To update, change the
+# image tag and x-casaos.version by hand.
+name: crowdsec
+services:
+  crowdsec:
+    container_name: crowdsec
+    image: crowdsecurity/crowdsec:v1.8.3
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Paris
+      # Shares nothing with the CrowdSec cloud. Remove it to get their block list later.
+      DISABLE_ONLINE_API: "true"
+      COLLECTIONS: crowdsecurity/nginx-proxy-manager crowdsecurity/http-cve
+    # Writes the list of log files to read, then starts CrowdSec as usual.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p /etc/crowdsec/acquis.d
+        printf 'filenames:\n  - /npm-logs/*_access.log\n  - /npm-logs/*_error.log\nlabels:\n  type: nginx-proxy-manager\n' > /etc/crowdsec/acquis.d/npm.yaml
+        exec /bin/bash /docker_start.sh
+    volumes:
+      - /DATA/AppData/$AppID/config:/etc/crowdsec
+      - /DATA/AppData/$AppID/data:/var/lib/crowdsec/data
+      - /DATA/AppData/nginxproxymanager/data/logs:/npm-logs:ro
+x-casaos:
+  id: io.github.mystikxkemix.crowdsec
+  architectures:
+    - amd64
+  main: crowdsec
+  author: mystikxkemix
+  developer: crowdsecurity
+  title:
+    en_US: CrowdSec
+  tagline:
+    en_US: Finds attacks in the proxy logs
+  description:
+    en_US: Detect only. Reads the Nginx Proxy Manager logs and lists attacks, blocks nobody and shares nothing. No web page, use "docker exec crowdsec cscli alerts list".
+  icon: icon.svg
+  version: "1.8.3"
+  update_at: "2026-12-30"
+  release_notes:
+    en_US: |-
+      First version in this store.
+  repo: https://github.com/crowdsecurity/crowdsec
+  category: Network
+  port_map: ""
+  scheme: http
+  index: /

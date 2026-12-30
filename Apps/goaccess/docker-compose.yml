@@ -1,0 +1,47 @@
+# GoAccess: visitors of the public sites (pages, errors, IPs), from the proxy logs.
+# Change BASIC_AUTH_PASSWORD before the first start.
+# Keep it on the LAN or behind a VPN: never open it to the internet.
+# Reads the logs of Nginx Proxy Manager from the official ZimaOS store. If yours are in
+# another folder, change the volume /DATA/AppData/nginxproxymanager/data/logs.
+# Third-party image: scripts/bump_images.py does not update it. To update, change the
+# image tag and x-casaos.version by hand.
+name: goaccess
+services:
+  goaccess:
+    container_name: goaccess
+    image: xavierh/goaccess-for-nginxproxymanager:v1.1.41
+    restart: unless-stopped
+    ports:
+      - "8125:7880"
+    environment:
+      TZ: Europe/Paris
+      LOG_TYPE: NPM
+      BASIC_AUTH: "True"
+      BASIC_AUTH_USERNAME: admin
+      BASIC_AUTH_PASSWORD: change-me
+    volumes:
+      - /DATA/AppData/nginxproxymanager/data/logs:/opt/log:ro
+x-casaos:
+  id: io.github.mystikxkemix.goaccess
+  architectures:
+    - amd64
+  main: goaccess
+  author: mystikxkemix
+  developer: xavier-hernandez
+  title:
+    en_US: GoAccess
+  tagline:
+    en_US: Who visits your public sites
+  description:
+    en_US: Live report of the Nginx Proxy Manager access logs. Visitors, pages, errors and IP addresses. Change the default password first.
+  icon: icon.svg
+  version: "1.1.41"
+  update_at: "2026-12-30"
+  release_notes:
+    en_US: |-
+      First version in this store.
+  repo: https://github.com/xavier-hernandez/goaccess-for-nginxproxymanager
+  category: Network
+  port_map: "8125"
+  scheme: http
+  index: /
