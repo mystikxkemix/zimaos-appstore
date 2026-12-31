@@ -14,7 +14,7 @@ name: family-api
 services:
   app:
     container_name: family-api
-    image: ghcr.io/mystikxkemix/family-api:2.50
+    image: ghcr.io/mystikxkemix/family-api:2.51
     restart: unless-stopped
     network_mode: bridge
     ports:
@@ -47,13 +47,13 @@ x-casaos:
   description:
     en_US: Website and backend of the Family iPhone app. Grocery and to-do lists, a movie and TV watchlist (with optional Radarr, Sonarr and Prowlarr), places to try and events, shared in a household, with push notifications. Admin page for users and settings. Needs a MongoDB.
   icon: icon.svg
-  version: "2.50.0"
-  update_at: "2026-12-30"
+  version: "2.51.0"
+  update_at: "2026-12-31"
   release_notes:
     en_US: |-
-      Changes since 2.49:
-      - New: Delete one season of a show, the rest of the show stays
-      https://github.com/mystikxkemix/family-app/compare/11eca4b...47ef944
+      Changes since 2.50:
+      - New: Search results show the director, actors, genres, length and rating
+      https://github.com/mystikxkemix/family-app/compare/47ef944...a240a03
   repo: https://github.com/mystikxkemix/family-app
   category: Utilities
   port_map: "8100"
