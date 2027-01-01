@@ -14,7 +14,7 @@ name: family-api
 services:
   app:
     container_name: family-api
-    image: ghcr.io/mystikxkemix/family-api:2.54
+    image: ghcr.io/mystikxkemix/family-api:2.55
     restart: unless-stopped
     network_mode: bridge
     ports:
@@ -47,13 +47,13 @@ x-casaos:
   description:
     en_US: Website and backend of the Family iPhone app. Grocery and to-do lists, a movie and TV watchlist (with optional Radarr, Sonarr and Prowlarr), places to try and events, shared in a household, with push notifications. Admin page for users and settings. Needs a MongoDB.
   icon: icon.svg
-  version: "2.54.0"
+  version: "2.55.0"
   update_at: "2027-01-01"
   release_notes:
     en_US: |-
-      Changes since 2.53:
-      - New: Trips, from the first idea to the day programme
-      https://github.com/mystikxkemix/family-app/compare/f59926f...9c3bded
+      Changes since 2.54:
+      - New: Trip weather, PDF tickets and a world map of visited countries
+      https://github.com/mystikxkemix/family-app/compare/9c3bded...73e4e6b
   repo: https://github.com/mystikxkemix/family-app
   category: Utilities
   port_map: "8100"
