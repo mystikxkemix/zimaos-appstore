@@ -4,6 +4,10 @@ name: Publish store
 #    its release notes, and commits the change.
 # 2. Builds the v2 store with the official ZimaOS build action.
 # 3. Publishes dist/ to the gh-pages branch, served by GitHub Pages.
+# It runs on Mike's Mac (runner tag zima-mac, managed with the Runner Control app).
+# Mac off: the run waits. The repository is public, so never add a pull_request
+# trigger here: that code would run on a personal Mac.
+# The Mac needs python3.13 and librsvg (brew install python@3.13 librsvg).
 # ZimaOS reads https://mystikxkemix.github.io/zimaos-appstore and offers an update
 # when an app's x-casaos.version goes up.
 on:
@@ -27,20 +31,25 @@ env:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: zima-mac
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
+      # Not actions/setup-python: on a Mac it installs Python with sudo.
+      - name: Check the tools of the Mac
+        run: |
+          echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
+          export PATH="/opt/homebrew/bin:$PATH"
+          python3.13 --version
+          rsvg-convert --version
 
       - id: bump
         env:
           # Reads the app repositories for the release notes (60 calls per hour without it).
           GH_TOKEN: ${{ github.token }}
         run: |
-          changes=$(python3 scripts/bump_images.py)
+          changes=$(python3.13 scripts/bump_images.py)
           echo "$changes"
           {
             echo "changes<<EOF"
@@ -60,14 +69,24 @@ jobs:
         run: echo "build=${{ github.event_name != 'schedule' || steps.bump.outputs.changes != '' }}" >> "$GITHUB_OUTPUT"
 
       - if: steps.needed.outputs.build == 'true'
-        uses: IceWhaleTech/build-appstore-action@v1
+        uses: actions/checkout@v7
         with:
-          source: .
-          output: dist
-          base-url: ${{ env.BASE_URL }}
+          repository: IceWhaleTech/build-appstore-action
+          # v1. A fixed commit, because this code runs on a personal Mac.
+          ref: c9bb47fad5b32d7928a07978fad68801f52e910f
+          path: .build-action
+          persist-credentials: false
+
+      # The script of the official action. The action itself only runs on Linux (apt-get).
+      - if: steps.needed.outputs.build == 'true'
+        run: |
+          python3.13 -m venv --clear "$RUNNER_TEMP/store-venv"
+          "$RUNNER_TEMP/store-venv/bin/pip" install --quiet -r .build-action/requirements.txt
+          "$RUNNER_TEMP/store-venv/bin/python" -u .build-action/scripts/build_appstore.py \
+            --source . --output dist --base-url "$BASE_URL"
 
       - if: steps.needed.outputs.build == 'true'
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages

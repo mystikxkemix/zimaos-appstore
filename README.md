@@ -37,9 +37,15 @@ The **Publish store** workflow runs on every push, every hour and on demand:
 
 1. `scripts/bump_images.py` checks ghcr.io for a newer `M.N` image of each app (compared as numbers, so `2.21` is newer than `1.37`), then
    writes the image tag and `x-casaos.version` (`M.N.0`) and commits them. The apps tag their images `2.<merges into master>` (+1 per merged PR; it was `1.<all commits>` before).
-2. The official [`IceWhaleTech/build-appstore-action`](https://github.com/IceWhaleTech/build-appstore-action)
-   builds the v2 store into `dist/`.
+2. The script of the official [`IceWhaleTech/build-appstore-action`](https://github.com/IceWhaleTech/build-appstore-action)
+   (a fixed commit) builds the v2 store into `dist/`.
 3. `dist/` goes to the `gh-pages` branch, served by GitHub Pages.
+
+It runs on Mike's Mac: a GitHub Actions runner with the tag `zima-mac`, managed with
+the Runner Control app. The Mac needs `brew install python@3.13 librsvg`. When the Mac
+is off, the runs wait and the store keeps its last version. The repository is public, so
+keep both protections: no `pull_request` trigger in the workflows, and every outside
+contributor needs an approval before a workflow runs (Settings → Actions → General).
 
 ZimaOS offers an update when an app's `x-casaos.version` goes up.
 
