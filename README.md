@@ -17,7 +17,7 @@ before the install, and keep these pages on the LAN or behind a VPN.
 
 | App | What is inside | Ports |
 |---|---|---|
-| Monitoring | [Uptime Kuma](https://github.com/louislam/uptime-kuma) (site checks), [Beszel](https://github.com/henrygd/beszel) (server health), [Dozzle](https://github.com/amir20/dozzle) (container logs) | 8130, 8115, 8120 |
+| Monitoring | [Beszel](https://github.com/henrygd/beszel) (server health), [Dozzle](https://github.com/amir20/dozzle) (container logs) | 8115, 8120 |
 | Proxy security | [GoAccess](https://github.com/xavier-hernandez/goaccess-for-nginxproxymanager) (visitors), [CrowdSec](https://github.com/crowdsecurity/crowdsec) (attacks, detect only) | 8125 |
 
 ## Add it to ZimaOS
