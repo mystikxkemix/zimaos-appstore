@@ -1,0 +1,24 @@
+{
+  "architectures": [
+    "amd64"
+  ],
+  "author": "mystikxkemix",
+  "developer": "xavier-hernandez, crowdsecurity",
+  "tagline": "Visitors and attacks on your public sites",
+  "description": "GoAccess (port 8125) shows the visitors from the Nginx Proxy Manager logs. CrowdSec finds attacks in the same logs, blocks nobody and has no web page. Change the default password first (see the notes in the compose file).",
+  "update_at": "2026-12-30",
+  "repo": "https://github.com/mystikxkemix/zimaos-appstore",
+  "category": "Network",
+  "title": "Proxy security",
+  "release_note": "First version in this store.",
+  "base_url": "https://mystikxkemix.github.io/zimaos-appstore",
+  "id": "io.github.mystikxkemix.proxy-security",
+  "version": "1.0.0",
+  "categories": [
+    "network"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 230870449
+  }
+}

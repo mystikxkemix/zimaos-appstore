@@ -1,0 +1,101 @@
+# Monitoring: Uptime Kuma (are the sites up), Beszel (health of the server) and Dozzle
+# (logs of all containers) in one app. The icon opens Uptime Kuma. The other pages:
+#   Uptime Kuma: port 8130   Beszel: port 8115   Dozzle: port 8120
+# Keep these pages on the LAN or behind a VPN: never open them to the internet.
+#
+# Before the first start, create the Dozzle login (admin). Without it, the dozzle
+# container restarts in a loop, the others work:
+#   sudo mkdir -p /DATA/AppData/monitoring/dozzle
+#   read -s P     # type the password, then Enter
+#   printf '%s\n' "$P" | sudo docker run -i --rm amir20/dozzle:v11.6.7 generate admin | sudo tee /DATA/AppData/monitoring/dozzle/users.yml >/dev/null; unset P
+#
+# After the first start:
+# 1. Uptime Kuma: open the page, choose SQLite, create the account, add your sites.
+# 2. Beszel: open the page and create the account. "Add system", Docker tab,
+#    Host = /beszel_socket/beszel.sock. Copy the key and the token into KEY and TOKEN in
+#    the app settings, then save. Until then, beszel-agent restarts in a loop.
+# 3. Optional: HEARTBEAT_URL = ping URL of a Healthchecks.io check. It warns you when
+#    this server or its internet connection is down.
+#
+# Beszel and Dozzle read Docker through a filter (docker-filter): they can list containers
+# and read their stats and logs, but not stop or change them.
+# Third-party images: scripts/bump_images.py does not update them. To update, change the
+# image tags and x-casaos.version by hand.
+name: monitoring
+services:
+  uptime-kuma:
+    container_name: monitoring-uptime-kuma
+    image: louislam/uptime-kuma:2.5.13@sha256:42cb991ea7745dfe700576731794746bc625b7a694ebd2eb0c7e75cd3c120a2f
+    restart: unless-stopped
+    ports:
+      - "8130:3001"
+    volumes:
+      - /DATA/AppData/$AppID/uptime-kuma:/app/data
+  beszel:
+    container_name: monitoring-beszel
+    image: henrygd/beszel:0.22.0@sha256:404d0eacf28fed29a756c5a6d96b5491204c878c3616b32be3cb6e1e1188220e
+    restart: unless-stopped
+    ports:
+      - "8115:8090"
+    environment:
+      # Ping URL of your Healthchecks.io check. Empty = off.
+      HEARTBEAT_URL: ""
+      HEARTBEAT_INTERVAL: "60"
+    volumes:
+      - /DATA/AppData/$AppID/beszel:/beszel_data
+      - /DATA/AppData/$AppID/beszel-socket:/beszel_socket
+  beszel-agent:
+    container_name: monitoring-beszel-agent
+    image: henrygd/beszel-agent:0.22.0@sha256:a36820024b8bc81550aaea545b3de9d59639f481674d797d75ddd566a92f13f9
+    restart: unless-stopped
+    # Host network: needed to read the real network traffic of the NAS.
+    network_mode: host
+    environment:
+      LISTEN: /beszel_socket/beszel.sock
+      HUB_URL: http://localhost:8115
+      DOCKER_HOST: tcp://127.0.0.1:2375
+      KEY: "paste-key-here"
+      TOKEN: "paste-token-here"
+    volumes:
+      - /DATA/AppData/$AppID/beszel-agent:/var/lib/beszel-agent
+      - /DATA/AppData/$AppID/beszel-socket:/beszel_socket
+      - /DATA:/extra-filesystems/data:ro
+    depends_on:
+      - docker-filter
+  dozzle:
+    container_name: monitoring-dozzle
+    image: amir20/dozzle:v11.6.7@sha256:5b02fbaf79108803dbcaf597cb69dc94a69b48f102e989b0cd981c3e4cfc2f72
+    restart: unless-stopped
+    ports:
+      - "8120:8080"
+    environment:
+      DOZZLE_REMOTE_HOST: tcp://docker-filter:2375
+      DOZZLE_AUTH_PROVIDER: simple
+      DOZZLE_NO_ANALYTICS: "true"
+    volumes:
+      - /DATA/AppData/$AppID/dozzle:/data
+    depends_on:
+      - docker-filter
+  # Lets Beszel and Dozzle read the containers, nothing else.
+  docker-filter:
+    container_name: monitoring-docker-filter
+    image: tecnativa/docker-socket-proxy:v0.4.2@sha256:bd2241b3bec83abcff25927a0a7ae518e0c5bef624b3cc247dcb31e68b53f417
+    restart: unless-stopped
+    ports:
+      # Only this server can reach it. Used by beszel-agent (host network).
+      - "127.0.0.1:2375:2375"
+    environment:
+      CONTAINERS: "1"
+      INFO: "1"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+x-casaos:
+  id: io.github.mystikxkemix.monitoring
+  main: uptime-kuma
+  title:
+    en_US: Monitoring
+  icon: https://mystikxkemix.github.io/zimaos-appstore/apps/io.github.mystikxkemix.monitoring/assets/icon.svg
+  version: "1.0.0"
+  port_map: "8130"
+  scheme: http
+  index: /

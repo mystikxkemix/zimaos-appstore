@@ -1,0 +1,40 @@
+# Armorial: origin and spread in France of a surname, families with a coat of arms,
+# and family trees (by hand or from a GEDCOM file) with leads from the public French
+# death records (INSEE, via matchID). The website is in French.
+# Uses the MongoDB running on the ZimaOS host itself (no authentication), reached
+# through host.docker.internal; change MONGO_URI otherwise. No volume: all data is in
+# the database.
+# After the first start, fill the surnames and coats of arms (INSEE + Wikidata):
+#   docker exec armorial /usr/local/bin/import all
+# Trees have no accounts: whoever has a tree link can read and edit it. Trees hold
+# personal data, sometimes of living people. Keep the app on the LAN, or make it
+# public only through HTTPS (reverse proxy or tunnel).
+# PUBLIC_RECORDS=false turns off the death-records lookups (no outside calls).
+# The image tag is bumped by .github/workflows/publish.yml when a new M.N image is published.
+name: armorial
+services:
+  app:
+    container_name: armorial
+    image: ghcr.io/mystikxkemix/armorial:1.14@sha256:cab8f4f734abfffe9e74871743b5b9ef0a83faa28aacec602055e51413c605fb
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+      - "8110:8080"
+    # Lets the container reach the host (Linux needs this mapping).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      MONGO_URI: mongodb://host.docker.internal:27017
+      MONGO_DB: armorial
+      PUBLIC_RECORDS: "true"
+      GRAPHQL_PLAYGROUND: "false"
+x-casaos:
+  id: io.github.mystikxkemix.armorial
+  main: app
+  title:
+    en_US: Armorial
+  icon: https://mystikxkemix.github.io/zimaos-appstore/apps/io.github.mystikxkemix.armorial/assets/icon.svg
+  version: "1.14.0"
+  port_map: "8110"
+  scheme: http
+  index: /

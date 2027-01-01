@@ -1,0 +1,24 @@
+{
+  "architectures": [
+    "amd64"
+  ],
+  "author": "mystikxkemix",
+  "developer": "louislam, henrygd, amir20",
+  "tagline": "Site checks, server health and container logs",
+  "description": "Uptime Kuma (port 8130), Beszel (port 8115) and Dozzle (port 8120) in one app. Create the Dozzle login file before the first start, and give Beszel its key and token after it (see the notes in the compose file).",
+  "update_at": "2026-12-30",
+  "repo": "https://github.com/mystikxkemix/zimaos-appstore",
+  "category": "Utilities",
+  "title": "Monitoring",
+  "release_note": "First version in this store.",
+  "base_url": "https://mystikxkemix.github.io/zimaos-appstore",
+  "id": "io.github.mystikxkemix.monitoring",
+  "version": "1.0.0",
+  "categories": [
+    "utilities"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 681226736
+  }
+}
